@@ -1,0 +1,37 @@
+{
+  "listen": "127.0.0.1:8080",
+
+  "servers": [
+    { "name": "mac-a", "url": "http://127.0.0.1:8000" },
+    { "name": "mac-b", "url": "http://mac-b.example:8000" }
+  ],
+
+  "access": {
+    "require_key_from_localhost": false,
+    "require_key_from_other_hosts": true,
+    "key_file": "keys.json"
+  },
+
+  "scheduling": {
+    "min_resident_swap_multiple": 3,
+    "min_resident_floor": "30s",
+    "k": 2,
+    "max_wait": "5m",
+    "linger": "2s"
+  },
+
+  "retry": {
+    "on_status": [507, 409],
+    "on_connection_error": true,
+    "initial_backoff": "2s",
+    "max_backoff": "30s",
+    "jitter": true,
+    "budget": "15m"
+  },
+
+  "discovery": {
+    "poll_interval": "10s",
+    "allow_models": [],
+    "deny_models": []
+  }
+}
